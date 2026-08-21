@@ -1,6 +1,8 @@
 # PolyPalette Wiki
 
-PolyPalette is a surface-detailing toolkit for 3ds Max and Blender.
+PolyPalette is a surfacing and modeling suite for 3ds Max and Blender.
+
+> PolyPalette is in alpha. Stability and operability are not guaranteed during this phase.
 
 ## Start here
 
