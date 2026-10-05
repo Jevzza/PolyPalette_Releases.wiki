@@ -12,11 +12,11 @@ Two pieces:
 
 ## Step 1. Install the application
 
-Run **`PolyPalette-Setup-<version>.exe`** and follow the prompts. It installs into your own
+Run **`PolyPalette-Installer-<version>.exe`** and follow the prompts. It installs into your own
 user folder:
 
 ```
-C:\Users\<you>\AppData\Local\Programs\PolyPalette
+C:\Users\<you>\AppData\Local\PolyPalette
 ```
 
 You can change that, but avoid Program Files or anywhere else needing administrator
@@ -114,37 +114,6 @@ The status line on the Connection tab tells you which of these it is.
 
 While an application's starting, you'll see a waiting notice, and PolyPalette connects as
 soon as it's ready. **Stop Waiting** cancels that.
-
----
-
-## Installing the plugin by hand
-
-Only needed if the automatic install can't work, on a machine with no internet access for
-instance. Download the plugin package for your application, unzip it, then:
-
-**3ds Max**
-
-1. Start 3ds Max.
-2. Drag **`PolyPalette_Max_Install.ms`** out of the unzipped folder and drop it in the
-   viewport.
-3. Restart 3ds Max.
-
-That adds a **PolyPalette** button you can put on a toolbar or menu. To remove it, drag
-**`PolyPalette_Max_Uninstall.ms`** the same way.
-
-**Blender**
-
-1. Open Blender.
-2. Click the **Scripting** tab along the top.
-3. In the Text Editor, choose **Open** and pick **`PolyPalette_Blender_Install.py`**.
-4. Click **Run Script**, or press **Alt+P**.
-5. Wait. The first run takes about a minute.
-6. Restart Blender.
-
-To watch what it's doing, open the console first: **Window → Toggle System Console**.
-
-If the PolyPalette tab doesn't appear in the 3D viewport sidebar (press **N** to show the
-sidebar), go to **Edit → Preferences → Add-ons**, search for PolyPalette, and tick it on.
 
 ---
 
