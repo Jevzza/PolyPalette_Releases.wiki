@@ -67,6 +67,7 @@ tab.
 | Problem | Answer |
 |---|---|
 | PolyPalette isn't talking to 3ds Max or Blender | Nearly always because it was started before the plugin was installed. Close it and start it again from the **Connection** tab. See [Installing PolyPalette](Installing-PolyPalette#when-it-wont-connect). |
+| Windows says *"Part of this app has been blocked"*, or *"Windows protected your PC"* | That's Windows not knowing who published PolyPalette, not a virus. See [If Windows blocks PolyPalette](Installing-PolyPalette#if-windows-blocks-polypalette). |
 | The tool tabs are missing | See the **About** tab. |
 | An update won't install | Check **Maintenance** on the **About** tab. |
 

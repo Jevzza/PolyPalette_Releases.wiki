@@ -35,6 +35,9 @@ creates:
 They belong to your Windows account, so someone else signing in to the same PC gets their
 own.
 
+If Windows stops the installer or PolyPalette from running, see
+[If Windows blocks PolyPalette](#if-windows-blocks-polypalette).
+
 ---
 
 ## Step 2. Activate
@@ -114,6 +117,38 @@ The status line on the Connection tab tells you which of these it is.
 
 While an application's starting, you'll see a waiting notice, and PolyPalette connects as
 soon as it's ready. **Stop Waiting** cancels that.
+
+---
+
+## If Windows blocks PolyPalette
+
+PolyPalette doesn't carry a Windows publisher signature yet, so Windows can't name who made
+it. That shows up in one of two ways.
+
+### "Windows protected your PC"
+
+This one appears when you run the installer. Press **More info**, then **Run anyway**.
+
+### "Part of this app has been blocked"
+
+This one comes from **Smart App Control**, a Windows 11 setting that stops any program it
+can't name the publisher of. It doesn't offer a way to run it anyway. You'll see it as a
+Windows Security notice like *"Some features of 3ds Max 2026 may not work because we can't
+confirm who published PolyPalette.exe"*, and PolyPalette or its viewport overlay won't
+start.
+
+It isn't a virus warning. Windows Security's **Current threats** will still say no threats
+were found.
+
+To let PolyPalette run, turn Smart App Control off:
+
+1. Open **Windows Security**.
+2. Go to **App & browser control**.
+3. Open **Smart App Control settings** and choose **Off**.
+4. Start 3ds Max or Blender again, then PolyPalette.
+
+On some versions of Windows you can't switch Smart App Control back on afterwards without
+resetting Windows. Your antivirus keeps working either way.
 
 ---
 
