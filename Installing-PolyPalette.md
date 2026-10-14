@@ -1,5 +1,3 @@
-# Installing PolyPalette
-
 ## What you're installing
 
 Two pieces:
