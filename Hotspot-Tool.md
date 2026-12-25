@@ -24,7 +24,7 @@ different trims at once.
 
 It uses the same sets as hand-picking.
 
-![A plain cabinet, then the same cabinet after one press](images/hotspot-tool-before-after.png)
+![A plain workbench, then the same workbench after one press](images/hotspot-tool-before-after.png)
 
 ---
 
@@ -99,7 +99,7 @@ Progress bars are boring, so PolyPalette shows its progress on your model instea
 If the object is small on screen, the numbers hide until you zoom in. With more than 100,000 faces,
 nothing shows in the viewport.
 
-![A hotspot running on a cabinet](images/hotspot-tool-running.gif)
+![A hotspot running on a workbench](images/hotspot-tool-running.gif)
 
 With several objects selected, one frame goes around all of them.
 
