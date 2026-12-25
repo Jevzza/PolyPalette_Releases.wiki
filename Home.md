@@ -1,5 +1,13 @@
 # PolyPalette Wiki
 
+**On this page**
+
+1. [Start here](#start-here)
+2. [The idea in one minute](#the-idea-in-one-minute)
+3. [The tabs](#the-tabs)
+
+---
+
 PolyPalette is a surfacing and modeling suite for 3ds Max and Blender.
 
 > PolyPalette is in alpha. Stability and operability are not guaranteed during this phase.
@@ -10,6 +18,7 @@ PolyPalette is a surfacing and modeling suite for 3ds Max and Blender.
 |---|---|
 | [Installing PolyPalette](Installing-PolyPalette) | Installing, connecting 3ds Max and Blender, licensing, updating, uninstalling |
 | [Making a Set](Making-a-Set) | Turning one of your trim sheets into something the tool can use |
+| [Material Assignment](Material-Assignment) | How PolyPalette finds the right material, and how to name yours so it can |
 | [The Trim Sheet Tool](Trim-Sheet-Tool) | Picking a trim by hand, and adjusting the UVs afterwards |
 | [The Hotspot Tool](Hotspot-Tool) | Letting PolyPalette fit the trims for you |
 | [Buying, Help and Feedback](Buying-Help-and-Feedback) | Where to buy, where to get support, where to send feedback |

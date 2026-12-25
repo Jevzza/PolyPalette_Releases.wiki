@@ -1,163 +1,283 @@
 # The Trim Sheet Tool
 
+**On this page**
+
+1. [What it does](#what-it-does)
+2. [The page, top to bottom](#the-page-top-to-bottom)
+3. [Loading a set](#loading-a-set)
+4. [Applying a trim](#applying-a-trim)
+5. [Hotkeys](#hotkeys)
+6. [What you see while it runs](#what-you-see-while-it-runs)
+7. [Trim Settings](#trim-settings)
+8. [UV Adjustments](#uv-adjustments)
+9. [The Hotspot controls on this page](#the-hotspot-controls-on-this-page)
+10. [When something goes wrong](#when-something-goes-wrong)
+11. [Tips and common mistakes](#tips-and-common-mistakes)
+
+---
+
 ## What it does
 
-A trim sheet is one texture holding a row of reusable strips. A panel edge, a pipe, a
-moulding. The **Trim Sheets** tab puts your selected faces onto whichever strip they should
+A trim sheet is one texture holding a row of reusable strips, such as a panel edge, a pipe or a
+molding. The **Trim Sheets** tab puts your selected faces onto whichever strip they should
 wear, without opening an unwrap editor.
 
 Everything on this page acts on the object and faces you've selected in 3ds Max or Blender.
+
+![A plain wall, then the same wall after six clicks](images/trim-sheet-tool-before-after.png)
+
+---
 
 ## The page, top to bottom
 
 | Section | What's in it |
 |---|---|
-| **[ LIBRARY ]** | Which set is loaded. **CAT**, **STYLE**, **SET** |
-| **[ MATERIAL ASSIGNMENT ]** | The **P**, **S** and **T** material slots, with a badge counting how many matched |
-| **[ TRIM SETTINGS ]** | **UV Split** and **Angle** |
-| **[ HOTSPOT TOOLS ]** | See [The Hotspot Tool](Hotspot-Tool) |
-| **[ UV ADJUSTMENTS ]** | Fixing a result after the fact |
-| **[ SET ]** | The **Trims** / **Hotspot** view toggles, **Run Hotspot**, the **PALETTE** swatches, the status strip, and the trims themselves |
+| **LIBRARY** | Which set is loaded. **CAT**, **STYLE**, **SET** |
+| **MATERIAL ASSIGNMENT** | The **P**, **S** and **T** material slots, and a button to look again |
+| **TRIM SETTINGS** | How a trim is laid onto your faces |
+| **HOTSPOT TOOLS** | See [The Hotspot Tool](Hotspot-Tool) |
+| **UV ADJUSTMENTS** | Fixing a result after the fact |
+| **SET** | The Palette, the **TRIMS** / **HOTSPOT** switch, **RUN HOTSPOT**, and the trims themselves |
 
-Click any heading to fold that section away.
+Click any heading to fold that section away. **TRIM SETTINGS** and **HOTSPOT TOOLS** start folded.
+
+![The Trim Sheets tab, with Trim Settings and Hotspot Tools folded](images/trim-sheet-tool-whole-tab.png)
 
 ---
 
 ## Loading a set
 
-In **[ LIBRARY ]**, choose **CAT**, then **STYLE**, then **SET**. Changing **SET** loads
-that set and redraws the trims at the bottom of the page.
+In **LIBRARY**, choose **CAT**, then **STYLE**, then **SET**. The trims appear in **SET** at the
+bottom of the page.
 
-**Select your object before you load the set.** The **P**, **S** and **T** slots fill with
-whichever of that object's materials match. An unmatched slot reads **None**, a matched one
-shows the material ID it landed on. That ID is what a Shift, Ctrl or Alt click will put your
-faces on.
+Select your object and the **P**, **S** and **T** slots fill with the materials that match the set. An
+unmatched slot reads **None**. These are the materials a <img src="images/key-shift.png" height="22" alt="Shift"> or <img src="images/key-ctrl.png" height="22" alt="Ctrl"> click will use.
+
+### ➜ [Full guide: Material Assignment](Material-Assignment)
 
 ### The Palette
 
-**▾ PALETTE**, under **[ SET ]**, holds six swatches, three across. An unused one shows a
-dash.
+The swatches in **SET** keep your favorite sets close. An empty one shows a dash.
 
-- **Right-click** a swatch to save whatever **CAT** / **STYLE** / **SET** you've currently
-  got chosen into it. If the swatch already holds a set, a **Slot In Use** card asks first,
-  offering **Replace** or **Cancel**. Right-clicking an empty swatch saves straight away.
-- **Left-click** a swatch to switch that set on or off. One on shows that set. Two or more
-  shows all of them at once, a set per column. With none on, the grid keeps whatever the
-  Library dropdowns last loaded.
+- <img src="images/key-right-click.png" height="22" alt="Right-click"> a swatch to keep the current **LIBRARY** set in it. This replaces what was there.
+- <img src="images/key-click.png" height="22" alt="Click"> a swatch to show its set.
+- <img src="images/key-shift.png" height="22" alt="Shift"> + <img src="images/key-click.png" height="22" alt="Click"> to show it beside the others, or to take it off again.
+- <img src="images/key-drag.png" height="22" alt="Drag"> a swatch onto another to swap them.
 
-Saved swatches survive a restart. With more than one on, **[ LIBRARY ]** grows a **MULTI**
-badge and a **Columns:** dropdown appears in the **[ SET ]** toolbar.
+**PALETTE** sets how many swatches you see, from 2 to 12. Hidden swatches keep their sets.
+
+With two or more sets showing, each gets its own box with its own **HOTSPOT** button. **GRID VIEW**
+puts the sets side by side.
+
+![Two linked sets side by side in the Set section](images/trim-sheet-tool-palette.png)
 
 ---
 
 ## Applying a trim
 
 1. In 3ds Max or Blender, select the object and the run of faces you want trimmed.
-2. **Left-click** the trim you want, in the grid at the bottom of the page.
+2. <img src="images/key-click.png" height="22" alt="Click"> the trim you want, in **SET** at the bottom of the page.
 
-The faces land on that strip. Each connected run is fitted on its own and comes out square,
-tiling along its length. The status strip reads **Trim applied to N face(s)** when it's done.
+The faces land on that strip. Each connected run is fitted on its own and tiles along its length.
 
-### Modifier clicks
+![A wall being trimmed one strip at a time](images/trim-sheet-tool-applying.gif)
 
-| Do this | To get this |
+You can also select edges in edge mode. The trim goes on the rows of faces those edges cross. If the
+faces form a closed ring, the seam goes along your edges.
+
+### Which faces get the trim
+
+- **Faces selected.** Only those faces.
+- **No faces selected.** The whole object, and every face is left selected afterwards.
+- **Not in face mode.** The faces you last selected on that object, if there are any.
+
+<table><tr><td>
+
+<img src="images/only-blender-bar.png" width="860" alt="Blender only">
+
+With several meshes in Edit Mode, each one with faces selected gets the trim. The viewport effect
+doesn't play for these.
+
+</td></tr></table>
+
+---
+
+## Hotkeys
+
+### Picking a trim
+
+| Keys | What it does |
 |---|---|
-| **Left-click** a trim | Apply it to the selected faces |
-| **Right-click** a trim | Flatten each connected piece on its own and give every piece a full copy of the trim. Reach for this when a left-click comes out kinked because the selection isn't a clean strip. |
-| **Shift** + click | Also put the processed faces on the set's **Primary** material |
-| **Ctrl** + click | …on the **Secondary** material |
-| **Alt** + click | …on the **Tertiary** material |
+| <img src="images/key-click.png" height="22" alt="Click"> a trim | Apply it to the selected faces |
+| <img src="images/key-right-click.png" height="22" alt="Right-click"> a trim | Flatten each connected piece on its own and fit it to the trim. Use this when a click comes out kinked. |
+| <img src="images/key-shift.png" height="22" alt="Shift"> + <img src="images/key-click.png" height="22" alt="Click"> | Also use the **Primary** material |
+| <img src="images/key-ctrl.png" height="22" alt="Ctrl"> + <img src="images/key-click.png" height="22" alt="Click"> | Also use the **Secondary** material |
+| <img src="images/key-shift.png" height="22" alt="Shift"> + <img src="images/key-ctrl.png" height="22" alt="Ctrl"> + <img src="images/key-click.png" height="22" alt="Click"> | Also use the **Tertiary** material |
+| <img src="images/key-hold.png" height="22" alt="Hold"> <img src="images/key-alt.png" height="22" alt="Alt"> | Show the hotspot islands instead of whole trims. Click one to use it. |
 
-Nothing held, and material assignments are left alone. The modifiers work on the right-click
-too, and on **Run Hotspot**.
+With no key held, the material stays as it is. If the object has no material and **UV CH** is 0,
+it gets the **Primary** one. <img src="images/key-shift.png" height="22" alt="Shift"> and <img src="images/key-ctrl.png" height="22" alt="Ctrl"> also work with <img src="images/key-right-click.png" height="22" alt="Right-click">, with islands and with
+**RUN HOTSPOT**.
 
-### Selecting nothing
+<img src="images/key-alt.png" height="22" alt="Alt"> works with the pointer anywhere over PolyPalette, even straight after working in 3ds Max or
+Blender. You don't need to click PolyPalette first.
 
-- **No object selected at all.** The status reads **No poly object selected.** and nothing
-  changes.
-- **Object selected but no faces.** The whole object gets trimmed, and every face is left
-  selected afterwards.
+Here's the same trim on an arch. A click follows the curve. A right-click lays it flat.
 
-In Blender, select some faces or drop back to Object Mode first.
+![An arch after a click, and after a right-click](images/trim-sheet-tool-left-right-click.png)
+
+### UV Adjustments
+
+| Keys | What it does |
+|---|---|
+| <img src="images/key-shift.png" height="22" alt="Shift"> | Work in the other direction, on the buttons, **TRANSLATE** and **SCALE** |
+| <img src="images/key-ctrl.png" height="22" alt="Ctrl"> + <img src="images/key-click.png" height="22" alt="Click"> or <img src="images/key-right-click.png" height="22" alt="Right-click"> | Do the reverse, on the fraction and **×** buttons |
+| <img src="images/key-shift.png" height="22" alt="Shift"> or <img src="images/key-ctrl.png" height="22" alt="Ctrl"> + <img src="images/key-click.png" height="22" alt="Click"> **Rotate** | Turn the other way |
+| <img src="images/key-alt.png" height="22" alt="Alt"> + <img src="images/key-drag.png" height="22" alt="Drag"> | Fine moves, on the pad and the sliders |
+| <img src="images/key-ctrl.png" height="22" alt="Ctrl"> + <img src="images/key-drag.png" height="22" alt="Drag"> | Snap, on the pad and the sliders |
+| <img src="images/key-double-click.png" height="22" alt="Double-click"> a slider's number | Type an amount, then press <img src="images/key-enter.png" height="22" alt="Enter"> |
+
+---
+
+## What you see while it runs
+
+Progress bars are boring, so PolyPalette shows its progress on your model instead.
+
+- **A run that should take a second or more.** A frame grows around your selection, with an **ETA**
+  countdown and a **FACES** counter. The faces assemble as they're laid out.
+- **A shorter run.** You only see the faces assemble.
+- **When it's done.** Symbols sweep over what changed.
+
+If the object is small on screen, the numbers hide until you zoom in. With more than 100,000 faces,
+nothing shows in the viewport.
+
+If a trim takes longer than a second, a **PROCESSING** card opens in PolyPalette too.
+
+To turn these off, go to **Options** and open **AR Mode**.
+
+| Switch | What it shows |
+|---|---|
+| **Processing flourish (Hotspot / Trim)** | The frame, the numbers and the faces assembling |
+| **Apply feedback shimmer** | The sweep when it's done |
+| **AR Mode (viewport effects)** | Turns off every viewport effect at once |
 
 ---
 
 ## Trim Settings
 
+![The Trim Settings section](images/trim-sheet-tool-trim-settings.png)
+
+<sub>Your values may differ from this picture.</sub>
+
 | Control | Default | What it does |
 |---|---|---|
-| **UV Split** | Off | Breaks the UVs at sharp corners. A bend sharper than **Angle** gets its own band of the sheet, instead of being forced into one shape with the straight run either side of it. |
-| **Angle** | 25° | How sharp that bend has to be. Greyed out until **UV Split** is on. Lower it and you split at gentler corners, leaving more, smaller pieces. |
+| **MAP** | **LONGEST EDGE** | For <img src="images/key-right-click.png" height="22" alt="Right-click"> only. How each piece is lined up. **LONGEST EDGE** follows its longest edge. **AVERAGE NORMAL** follows the way it faces. |
+| **ANGLE** | 25° | How sharp a bend must be before **UV SPLIT** splits it. Lower it to split at gentler corners. Grayed out until **UV SPLIT** is on. |
+| **SKIP TRI** | On | Leaves triangles as they are when you click a trim. |
+| **UV SPLIT** | Off | Splits the UVs at sharp corners, so a bend isn't forced into one piece with the straight run on either side. |
+| **RESPECT MATERIAL IDS** | On | Never lays faces with different material IDs out as one piece. |
+| **UV CH** | 0 | The UV channel to work in, from 0 to 7. 0 is map channel 1 in 3ds Max and the first UV map in Blender. A missing channel is added for you. |
 
-With no corner sharp enough to split at, the selection is applied as one piece.
+**RESPECT MATERIAL IDS** and **UV CH** are also in **HOTSPOT TOOLS**. Changing one changes both.
+**UV ADJUSTMENTS** uses **UV CH** too.
 
-**Angle** is remembered between sessions. **UV Split** starts off each session.
+These are remembered between sessions, except **UV SPLIT**, which always starts off.
 
 ---
 
 ## UV Adjustments
 
-Two rules cover the whole panel:
+Select the faces first. Each UV island is moved, turned and scaled on its own.
 
-- Anything with a direction acts along the loaded set's own grain, and **holding Shift**
-  switches to the other one. Every button says which it'll use, so **Flip (U)** becomes
-  **Flip (V)** the moment you hold Shift.
-- **Right-click does the opposite of what the button says.** That covers **Rotate**, the
-  three **+** presets, the two scale presets, **Grow** and **Shrink**.
+Buttons with a direction follow the way the set's trims run. Hold <img src="images/key-shift.png" height="22" alt="Shift"> for the other direction.
+Hover over a button to see which one it'll use, **U** or **V**.
+
+![The UV Adjustments section, with numbers](images/trim-sheet-tool-uv-adjustments.png)
+
+1. Your selected UVs, on the pad
+2. A corner of the frame
+3. **Flip**, **Rotate** and **Unitize**
+4. Slide by a fraction of the sheet
+5. Stretch by an amount
+6. The **TRANSLATE**, **SCALE** and **INSET** sliders
+7. **RAND** and **OFFSET**
+
+### The pad
+
+The square on the left shows your sheet, with your selected UVs on top.
+
+- <img src="images/key-drag.png" height="22" alt="Drag"> left or right to slide the UVs along.
+- <img src="images/key-drag.png" height="22" alt="Drag"> up or down onto another trim to use that trim instead.
+- <img src="images/key-drag.png" height="22" alt="Drag"> either end of the shape to scale it.
+- <img src="images/key-drag.png" height="22" alt="Drag"> a corner of the frame to pull the edges of the UVs in, or push them out.
+
+### The buttons and sliders
 
 | Control | What it does |
 |---|---|
-| **Flip (U)** | Mirrors each UV shell about its own centre, along one direction. Never both at once, that'd be a half turn rather than a flip. |
-| **Rotate +90°** | A quarter turn clockwise, and right-click turns it the other way. Rotate has no direction of its own, so Shift does nothing to it. |
-| **Unitize (U)** | Stretches the selected UVs to fill 0–1 along the active direction. Good for a shell that's drifted off the sheet, though it changes how large the texture reads. |
-| **+ 0.25 (U)** / **+ 0.5 (U)** / **+ 0.75 (U)** | Slide the UVs by that exact distance. Right-click sends them the other way. |
-| **+ 0.66 (U)** / **+ 0.75 (U)** | Scale the UVs. Left-click grows, right-click shrinks by the number as it reads. |
-| **Nudge** slider | Slides the UVs live as you drag, springing back to centre when you let go. The direction is fixed the moment the drag starts, so letting go of Shift mid-drag won't swing the shell onto the other axis. |
-| **Scale** slider | Same again, resizing instead of sliding. |
-| **Rand** | How far **Offset** may shift things, as a percent. Starts at 10. |
-| **Offset** | Shifts the selected UVs by up to the **Rand** amount, along one direction, to break up obvious repetition. A fresh amount every press. |
-| **Tex Res** | The resolution you're actually working at, so a pixel means the right distance. Starts at 2048, offers 128–8192. |
-| **Inset** | How many pixels each **Grow** or **Shrink** press moves by, at that resolution. Starts at 4 px. |
-| **Grow** / **Shrink** | Push the selected UV area out, or pull it in, by that step. Right-click either for the opposite. |
-| **Uniform** | Belongs to **Grow** and **Shrink** alone. On, they inset both directions at once and the buttons read plain **Grow** and **Shrink**. Off, they follow the set's grain, or the other direction with Shift held, and read **Grow (U)** / **Shrink (U)**. |
+| **Flip**, the first picture button | Mirrors the UVs |
+| **Rotate**, the second | Turns them 90° clockwise |
+| **Unitize**, the third | Stretches them to fill the sheet once. This changes how large the texture looks. |
+| **¼** **½** **⅔** **¾** | Slides them by that much of the sheet. <img src="images/key-ctrl.png" height="22" alt="Ctrl"> or <img src="images/key-right-click.png" height="22" alt="Right-click"> slides them back. |
+| **×1.25** **×1.5** **×1.66** **×1.75** | Stretches them by that amount. <img src="images/key-ctrl.png" height="22" alt="Ctrl"> or <img src="images/key-right-click.png" height="22" alt="Right-click"> squeezes them by the same amount. |
+| **TRANSLATE** | Slides them as you drag |
+| **SCALE** | Scales them as you drag. Take the left, middle or right box to scale from that side. |
+| **INSET** | Pulls the edges in as you drag, or pushes them out below zero |
+| **RAND** | How far **OFFSET** can move things, as a percent. Starts at 50. |
+| **OFFSET** | Slides each island by a random amount, to break up repetition. You get a new amount every press. |
 
-All of these need at least one face selected.
-
-**Grow** and **Shrink** treat each UV island separately, so faces from two islands scale
-about their own centres rather than as one lump.
+While you hold <img src="images/key-ctrl.png" height="22" alt="Ctrl">, the buttons change to show the reverse, such as **− ¼** or **÷ 1.25**.
 
 ---
 
 ## The Hotspot controls on this page
 
-The **Hotspot** toggle in **[ SET ]** swaps the trim grid for the automatic view, and
-**Run Hotspot** fits the selected faces for you. Everything under **[ HOTSPOT TOOLS ]**
-belongs to that, and none of it touches a hand-clicked trim.
+**RUN HOTSPOT** fits the selected faces for you, using **HOTSPOT TOOLS**.
 
-Tiles in the Hotspot view click exactly like ordinary trims, modifiers and all.
+The **TRIMS** / **HOTSPOT** switch in **SET** picks what the sheet shows: whole trims, or the hotspot
+islands they're cut into. <img src="images/key-hold.png" height="22" alt="Hold"> <img src="images/key-alt.png" height="22" alt="Alt"> over PolyPalette to see the other one. Each set remembers your
+choice.
 
-Full detail: [The Hotspot Tool](Hotspot-Tool).
+<img src="images/key-click.png" height="22" alt="Click"> an island to run hotspot on just that area. <img src="images/key-right-click.png" height="22" alt="Right-click"> to flatten each connected piece and
+stretch it over the island.
+
+![The same sheet as whole trims, and as hotspot islands](images/hotspot-tool-islands.png)
+
+In **HOTSPOT TOOLS**, only **UV CH**, **RESPECT MATERIAL IDS** and **TEXTURE DIRECTION** also change
+how a trim is applied.
+
+### ➜ [Full guide: The Hotspot Tool](Hotspot-Tool)
 
 ---
 
 ## When something goes wrong
 
-An **Apply Trim failed** report opens, with **Copy** and **Dismiss**. Press **Copy** and send
-the lot when you report it. See [Buying, Help and Feedback](Buying-Help-and-Feedback).
+| What you see | What to do |
+|---|---|
+| Nothing happens when you click a trim | Select an object in 3ds Max or Blender first. |
+| **Every selected face is a triangle and SKIP TRI is on, so nothing was changed.** | Turn **SKIP TRI** off in **TRIM SETTINGS**. |
+| **Nothing in the selection could be laid onto this trim.** | Try different faces, or <img src="images/key-right-click.png" height="22" alt="Right-click"> the trim instead. |
+| A trim is dimmed, or **This trim has a cell joined across to the next row** | That trim is part of a larger hotspot island. <img src="images/key-hold.png" height="22" alt="Hold"> <img src="images/key-alt.png" height="22" alt="Alt"> and click its island instead. |
+| **Select at least one face.** | **UV ADJUSTMENTS** needs faces selected. |
+
+If an **Apply Trim failed** card opens and you can't fix it, press **Copy** and send it to us. See
+[Buying, Help and Feedback](Buying-Help-and-Feedback).
+
+---
 
 ## Tips and common mistakes
 
-- **Select the object before you choose the set**, or the P, S and T slots come up empty and
-  a Shift/Ctrl/Alt click won't land the faces on the material you expected.
-- **If a click trimmed far more than you meant**, you had no faces sub-selected, so the whole
-  object got it.
-- **If a left-click comes out kinked or twisted**, the selection isn't a clean strip.
-  Right-click the same trim instead.
-- **If a bend in a long run comes out stretched**, switch **UV Split** on and lower **Angle**
-  until that corner breaks into its own piece.
-- **If Grow and Shrink move by a distance that looks wrong**, check **Tex Res** matches the
-  texture you're really working with.
-- **Unitize changes how large the texture reads**, so re-apply the trim afterwards if you
-  wanted the original scale back.
-- Applying a trim over previously hotspotted faces overrides them. Faces you didn't select
-  keep what they had.
+- **If a click trimmed far more than you meant**, you had no faces selected, so the whole object got
+  it.
+- **If a click trimmed the wrong faces**, you weren't in face mode, so it used your last face
+  selection. Go into face mode and select again.
+- **If a <img src="images/key-click.png" height="22" alt="Click"> comes out kinked or twisted**, the selection isn't a clean strip. <img src="images/key-right-click.png" height="22" alt="Right-click"> the
+  same trim instead.
+- **If some faces didn't change**, they may be triangles. Turn **SKIP TRI** off.
+- **If a bend in a long run comes out stretched**, switch **UV SPLIT** on and lower **ANGLE** until
+  that corner splits.
+- **If the material is wrong**, check the **P**, **S** and **T** slots before you hold <img src="images/key-shift.png" height="22" alt="Shift"> or
+  <img src="images/key-ctrl.png" height="22" alt="Ctrl">.
+- **Unitize changes how large the texture looks**, so apply the trim again if you want the original
+  scale back.
+- Applying a trim over hotspotted faces replaces them. Faces you didn't select keep what they had.

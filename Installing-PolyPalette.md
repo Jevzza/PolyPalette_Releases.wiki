@@ -1,3 +1,20 @@
+# Installing PolyPalette
+
+**On this page**
+
+1. [What you're installing](#what-youre-installing)
+2. [Step 1. Install the application](#step-1-install-the-application)
+3. [Step 2. Activate](#step-2-activate)
+4. [Step 3. Connect 3ds Max or Blender](#step-3-connect-3ds-max-or-blender)
+5. [Sample Resources](#sample-resources)
+6. [When it won't connect](#when-it-wont-connect)
+7. [If Windows blocks PolyPalette](#if-windows-blocks-polypalette)
+8. [Updating](#updating)
+9. [Uninstalling](#uninstalling)
+10. [A few last things](#a-few-last-things)
+
+---
+
 ## What you're installing
 
 Two pieces:
@@ -6,32 +23,35 @@ Two pieces:
 2. **A plugin for each 3D application**, which PolyPalette installs for you from the
    **Connection** tab.
 
+You need 64-bit Windows 10 or 11, and **3ds Max 2024** or **Blender 4.2**, or anything newer.
+
 ---
 
 ## Step 1. Install the application
 
-Run **`PolyPalette-Installer-<version>.exe`** and follow the prompts. It installs into your own
-user folder:
+1. Run **`PolyPalette-Installer-<version>.exe`**.
+2. Accept the license agreement and read the privacy notice.
+3. Keep the folder it suggests, or choose your own.
+4. Tick **Create a desktop shortcut** if you want one, then install.
+
+It installs into your own user folder:
 
 ```
 C:\Users\<you>\AppData\Local\PolyPalette
 ```
 
-You can change that, but avoid Program Files or anywhere else needing administrator
-permission. Windows will prompt you on every single update. Setup warns you if you pick
-one.
+Avoid Program Files, or anywhere else that needs administrator permission. Windows would ask for
+approval on every update. Setup warns you if you pick one.
 
-**Everything PolyPalette saves lives in that same folder**, in three subfolders Setup
-creates:
+**Your own work is kept in that same folder:**
 
 | What | Where |
 |---|---|
 | Your settings | `PolyPalette_Settings\` |
 | Your sets | `PolyPalette_Set_Data\` |
-| Your meshes | `PolyPalette_Mesh_Data\` |
+| Your meshes | `PolyPalette_Set_Data\Meshes\` |
 
-They belong to your Windows account, so someone else signing in to the same PC gets their
-own.
+It belongs to your Windows account, so someone else signing in to the same PC gets their own.
 
 If Windows stops the installer or PolyPalette from running, see
 [If Windows blocks PolyPalette](#if-windows-blocks-polypalette).
@@ -40,147 +60,223 @@ If Windows stops the installer or PolyPalette from running, see
 
 ## Step 2. Activate
 
-A welcome screen offers you a free trial or a licence.
+The first time you open PolyPalette, the Welcome screen shows a **Your Licence** card.
 
-On the **About** tab, under **Licence**:
+- **To try it first**, press **START TRIAL**.
+- **If you've bought a license**, paste your key into the box and press **ACTIVATE**.
+- **To do it later**, press **CONTINUE**. The tools and the **Connection** tab stay hidden until you
+  start a trial or activate.
 
-- **Start Trial** starts the free trial.
-- For a licence you've bought, open the **Licence key and Deactivate** disclosure, paste your
-  key into **Paste your licence key here…**, and press **Activate**.
+You can do the same any time on the **About** tab, under **LICENCE**. The heading shows where you
+stand, such as **LICENSED** or **TRIAL**.
 
-The badge at the top of the section is the quickest read on where you stand.
+### Moving to another computer
 
-**Moving to a different machine?** Press **Deactivate** first, behind that same
-**Licence key and Deactivate** disclosure. You can then activate on the new one.
+On the old computer, press **DEACTIVATE** under **LICENCE**. Then activate on the new one.
+Keep a copy of your key first, as **DEACTIVATE** clears it from the box.
+
+If you can't get to the old computer, press **ACTIVATE** on the new one anyway. The button changes to
+**FORCE ACTIVATE**. Press that and confirm. Your license moves here, and the other computer is signed
+out. If it's refused because you moved it recently, try again later.
 
 ### Maintenance
 
-Your licence doesn't expire. **Maintenance** is what keeps new versions coming, and it's
-bought separately. Its own section on the same tab has a **Maintenance Key** box, an
-**Activate** button, and **Purchase Maintenance**.
-
-Once it expires the version you've got keeps working. Newer ones show
-**Requires Maintenance** instead of an install button. See
-[Buying, Help and Feedback](Buying-Help-and-Feedback).
+Your license doesn't expire. **Maintenance** is what brings you new versions. See
+[Maintenance](Buying-Help-and-Feedback#maintenance).
 
 ---
 
 ## Step 3. Connect 3ds Max or Blender
 
-Open the **Connection** tab. It lists the copies of 3ds Max and Blender you can connect to,
-each version on its own row.
+The first time, a **Connect Your 3D App** card opens on the **Connection** tab. Press **GOT IT** to
+close it.
 
-For each one you want to use:
+**HOSTS** lists each version of 3ds Max and Blender on your computer. For each one you want to use:
 
-1. Press **Install Plugin**. That drops the plugin in and switches it on.
-2. If that application's already open, **restart it**.
-3. Press **Launch** on its tile at the top of the tab. Once it's up, the tile turns into
-   **Connect**.
+1. Press **INSTALL PLUGIN**. This also switches the plugin on.
+2. If that application's already open, restart it.
+3. Press **LAUNCH**. PolyPalette connects as soon as it's open.
 
-Its name and status turn green when it connects. From then on it connects on its own,
-whenever PolyPalette is open.
+The badge reads **CONNECTED** when it's ready. From then on it connects by itself.
 
-### The controls on that tab
+Opening 3ds Max or Blender also opens PolyPalette. To stop that, turn off **Launch at Max startup** in
+**Options**. It covers Blender too.
+
+![The Connection tab, with numbers](images/installing-connection-tab.png)
+
+1. The badge shows if it's connected
+2. The main button, here **DISCONNECT**
+3. **LAUNCH NEW COPY**
+4. The **ENABLED** switch
+5. **UNINSTALL**
+6. **LAUNCH**, for an application that isn't open
+7. The row of buttons for all of your applications
+8. The **ADD HOST** row, for a copy that isn't in the list
+
+### The buttons for each application
+
+The main button changes to whatever you can do next.
+
+| Main button | What it does |
+|---|---|
+| **INSTALL PLUGIN** | Puts PolyPalette's plugin into that application |
+| **LAUNCH** | Starts the application and connects to it |
+| **CONNECT** | Connects to a copy that's already open |
+| **DISCONNECT** | Ends the connection. It stays off until you press **CONNECT**. |
+| **GO TO WINDOW** | Another PolyPalette window is using that copy. Brings that window to the front. |
+| **UNSUPPORTED** | That version is too old for PolyPalette |
+
+The rest only show when they apply.
 
 | Control | What it does |
 |---|---|
-| **Launch** (tile at the top) | Starts that application. Offered as soon as its plugin is installed. |
-| **Connect** (tile at the top) | Points PolyPalette at an application that's already running. Use it when you started 3ds Max or Blender yourself. |
-| **Install Plugin** / **Uninstall Plugin** | Puts PolyPalette's plugin into that application, or takes it back out. |
-| **Enabled** | Whether that application connects when it starts. On from the moment the plugin's installed. Switch it off for a session with nothing attached. |
-| **Update Plugin** | Shows up with **Update available** when your plugin was installed by an older PolyPalette. Replaces it with the current one. |
-| **Rescan** | Refreshes the list. Press it after installing or removing a 3D application, or after starting one. |
-| **Remove From All** | Takes PolyPalette out of every listed 3D application at once. Your sets, meshes and settings are untouched. |
-| **Add 3ds Max Install** / **Add Blender Install** | For a copy the scan missed. Type the full path, filename included, or press **Browse…** and pick it. |
+| **LAUNCH NEW COPY** | Starts another copy of an application that's already open, and connects to that one |
+| **ENABLED** / **DISABLED** | Whether that application connects when it starts |
+| **UPDATE** | Shows when the plugin doesn't match your PolyPalette. Replaces it with the right one. |
+| **UNINSTALL** | Takes the plugin out of that application |
+| **REMOVE ENTRY** | Takes an application you added by hand off the list. It doesn't uninstall anything. |
 
-An install you added by hand can be dropped off the list again with its own remove button.
-Nothing's uninstalled or deleted. Ones the scan found stay put.
+### The buttons for all of them
+
+These are under **INTEGRATIONS**.
+
+| Control | What it does |
+|---|---|
+| **REFRESH** | Looks again. Press it after you install or remove a 3D application. |
+| **INSTALL ALL** | Installs the plugin in every application that doesn't have it |
+| **UPDATE ALL** | Updates every plugin that needs it |
+| **REMOVE FROM ALL** | Takes the plugin out of every application. Your sets, meshes and settings aren't touched. |
+| **ADD HOST** | Adds a copy that isn't in the list. Pick **3DS MAX** or **BLENDER**, press **BROWSE…** and choose its `.exe`. You can also type the full path and press **ADD**. |
+
+---
+
+## Sample Resources
+
+Sample Resources are sets, materials, textures and meshes to try the tools on. They go straight into
+your libraries.
+
+If you're on a trial, PolyPalette offers them once and tells you how big the download is. Press
+**DOWNLOAD** or **NOT NOW**.
+
+You can get them any time on the **About** tab. Under **UTILITY**, press **DOWNLOAD** next to **SAMPLE
+RESOURCES**.
+
+![The Utility section on the About tab](images/installing-sample-resources.png)
 
 ---
 
 ## When it won't connect
 
-The status line on the Connection tab tells you which of these it is.
+A card tells you what's wrong.
 
 | What you see | What to do |
 |---|---|
-| *"…is running but is not answering PolyPalette. It was started before the plugin was installed"* | Close that application and start it again from **Launch**. |
-| *"…plugin is switched off, so it could not talk to it"* | Turn **Enabled** on for it, then start it. |
-| *"Install the plugin for … first"* | Press **Install Plugin** on its row. |
-| *"…is no longer where PolyPalette found it"* | Press **Rescan**. |
-| *"…is already running, use Connect instead of starting a second copy"* | Press **Connect**, not **Launch**. |
-| *"…did not open. Nothing is running that PolyPalette can see"* | Try starting it again. |
-| *"…has not answered PolyPalette in N minutes"* | It may still be opening. Press **Connect** once it has. |
-| *"…has not been started yet, open it once, then install again"* | Open that application once so it writes its own settings, then install again. |
+| *"Install the plugin for … first"* | Press **INSTALL PLUGIN**. |
+| *"PolyPalette's plugin for … is switched off"* | Switch it to **ENABLED**, then start that application again. |
+| *"… is running but is not answering PolyPalette"* | Close that application, then press **LAUNCH**. |
+| *"… its PolyPalette plugin never connected"* or *"… did not answer within 30 seconds"* | Check it's switched to **ENABLED**. Press **UPDATE** if you see it, then restart that application. |
+| *"… another PolyPalette window took it"* or *"… is using it"* | Close that window, or use **LAUNCH NEW COPY**. |
+| *"… is no longer where PolyPalette found it"* | Press **REFRESH**. |
+| *"… did not open"* | Press **LAUNCH** again. |
+| *"… is taking longer to start or connect than expected"* | Give it a little longer. If nothing changes, restart that application or PolyPalette. |
+| *"… has not answered PolyPalette in 30 minutes"* | Press **CONNECT** once it's open. |
+| *"… is not supported"* | Use 3ds Max 2024 or later, or Blender 4.2 or later. |
+| **Not officially supported yet** | That version is newer than your PolyPalette knows. You can carry on, but some things may not work. |
+| **Plugin out of date** | Press **UPDATE PLUGIN**. |
 
-While an application's starting, you'll see a waiting notice, and PolyPalette connects as
-soon as it's ready. **Stop Waiting** cancels that.
+While an application starts, a **Booting** card shows how far along it is. **STOP WAITING** closes the
+card. The application carries on opening.
+
+If you press **LAUNCH** when it's already open, PolyPalette asks if you want to connect to that copy or
+start another.
+
+<table><tr><td>
+
+<img src="images/only-3ds-max-bar.png" width="860" alt="3ds Max only">
+
+If you see *"… has not been started yet"*, open that 3ds Max once by yourself and close it. Then press
+**INSTALL PLUGIN** again.
+
+</td></tr></table>
 
 ---
 
 ## If Windows blocks PolyPalette
 
-PolyPalette doesn't carry a Windows publisher signature yet, so Windows can't name who made
+PolyPalette doesn't have a Windows publisher signature yet, so Windows can't name who made
 it. That shows up in one of two ways.
 
 ### "Windows protected your PC"
 
-This one appears when you run the installer. Press **More info**, then **Run anyway**.
+This one appears when you run the installer. If you downloaded it from our Gumroad or GitHub page, press
+**More info**, then **Run anyway**.
 
 ### "Part of this app has been blocked"
 
-This one comes from **Smart App Control**, a Windows 11 setting that stops any program it
-can't name the publisher of. It doesn't offer a way to run it anyway. You'll see it as a
-Windows Security notice like *"Some features of 3ds Max 2026 may not work because we can't
-confirm who published PolyPalette.exe"*, and PolyPalette or its viewport overlay won't
-start.
+This one comes from **Smart App Control**, a Windows 11 setting that stops programs it can't name the
+publisher of. It doesn't offer a way to run them anyway. You'll see a Windows Security notice like
+*"Some features of 3ds Max 2026 may not work because we can't confirm who published PolyPalette.exe"*,
+and PolyPalette won't start or its viewport effects won't show.
 
 It isn't a virus warning. Windows Security's **Current threats** will still say no threats
 were found.
 
-To let PolyPalette run, turn Smart App Control off:
+To let PolyPalette run, you have to turn Smart App Control off. **Read this first:**
+
+- It stops checking every other program too, so only do this if you're happy with that.
+- On some versions of Windows you can't switch it back on without resetting Windows.
+- Your antivirus keeps working either way.
+
+To turn it off:
 
 1. Open **Windows Security**.
 2. Go to **App & browser control**.
 3. Open **Smart App Control settings** and choose **Off**.
 4. Start 3ds Max or Blender again, then PolyPalette.
 
-On some versions of Windows you can't switch Smart App Control back on afterwards without
-resetting Windows. Your antivirus keeps working either way.
-
 ---
 
 ## Updating
 
-On the **About** tab:
+PolyPalette updates itself when you open it. It closes, updates and opens again. 3ds Max and
+Blender stay open, and your scene isn't touched. Press **CANCEL** on the update screen to skip it.
 
-- **Check for Updates** looks for a newer version.
-- **Auto-Update** keeps you on the newest version without asking, and keeps your installed
-  plugins current with it.
-- **Install \<version\>** installs whichever version you've picked in the list.
-- **Cancel** stops a download in progress.
+To choose for yourself, use **UPDATES** on the **About** tab.
 
-You can go back to an older version from the same list. Sets, models and materials made with
-a newer version aren't guaranteed to work in an older one.
+| Control | What it does |
+|---|---|
+| **AUTO-UPDATE** | Keeps PolyPalette and its plugins on the newest version. On by default. |
+| The version list | Pick any version, newer or older |
+| **CHECK FOR UPDATES** | Looks for new versions. Once it has found some, it becomes the install button. |
+| **INSTALL** or **REINSTALL**, with the version | Installs the version you picked |
+| **REQUIRES MAINTENANCE** | That version came out after your maintenance ended. See [Maintenance](Buying-Help-and-Feedback#maintenance). |
+| **RELEASE NOTES** | Shows what changed in the version you picked |
+
+**Going back to an older version** turns **AUTO-UPDATE** off, so you stay on it. Pick the newest version
+in the list to turn it back on. Sets, models and materials made in a newer version may not work in an
+older one.
+
+If the license agreement or privacy notice has changed, an **Updated Terms** card asks you to accept it
+first. If you decline, you keep the version you have and **AUTO-UPDATE** turns off.
+
+After an update you may be asked to restart 3ds Max or Blender.
 
 ---
 
 ## Uninstalling
 
-Use **Add or remove programs** in Windows Settings and choose PolyPalette.
+1. Open **Add or remove programs** in Windows Settings and choose PolyPalette.
+2. You're asked whether to take PolyPalette out of 3ds Max and Blender too. Choose **Yes**.
+3. You're asked whether to remove your settings, sets and meshes. Choose **No** to keep them. **Yes**
+   can't be undone.
 
-You'll be asked whether to remove your settings, sets and meshes. **It keeps them by
-default.**
-
-To disconnect one 3D application without uninstalling everything, press **Uninstall Plugin**
-on its row on the **Connection** tab. For all of them at once, press **Remove From All**.
+To take it out of one 3D application only, press **UNINSTALL** for it on the **Connection** tab. For all
+of them, press **REMOVE FROM ALL**.
 
 ---
 
 ## A few last things
 
-- 3ds Max and Blender can both be connected to the same PolyPalette at the same time.
-- Several versions of 3ds Max, and several versions of Blender, each get their own row and
-  connect independently.
-- Moving the installation folder by hand stops your 3D applications finding it. Uninstall
-  and reinstall to the new location instead.
+- You can have several copies of 3ds Max and Blender open, each with its own PolyPalette window.
+- Don't move the installation folder by hand, or your 3D applications won't find it. Copy your
+  settings and sets somewhere safe first, then uninstall and install in the new place.
